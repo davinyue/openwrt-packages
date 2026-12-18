@@ -4,15 +4,15 @@
 #
 # This is free software, licensed under the GNU General Public License,
 # version 3 or (at your option) any later version.
-# Original work; see NOTICE.
+# Original work, with one font of another licence; see NOTICE.
 #
 
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=luci-theme-vantage
-PKG_VERSION:=1.0.20
+PKG_VERSION:=1.3.9
 PKG_RELEASE:=1
-PKG_LICENSE:=GPL-3.0-or-later
+PKG_LICENSE:=GPL-3.0-or-later OFL-1.1
 
 LUCI_TITLE:=Vantage theme
 LUCI_DESCRIPTION:=A console-style LuCI theme: icon rail with flyouts, \
@@ -55,6 +55,8 @@ define Package/luci-theme-vantage/postrm
 		[ -z "$$alt" ] || uci -q set luci.main.mediaurlbase="$$alt"
 	fi
 	uci -q delete luci.themes.Vantage
+	# the login page's switch (docs/INSTALL.md, Troubleshooting) is the theme's
+	uci -q delete luci.main.vantage_https
 	uci -q commit luci
 }
 exit 0

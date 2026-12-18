@@ -9,13 +9,16 @@
 				"network.device": [ "status" ],
 				"network.wireless": [ "status" ],
 				"iwinfo": [ "assoclist" ],
-				"luci-rpc": [ "getDHCPLeases", "getNetworkDevices", "getHostHints" ],
+				"luci.carbon_topology": [ "wired", "routes" ],
+				"luci-rpc": [ "getDHCPLeases", "getNetworkDevices", "getHostHints", "getWirelessDevices" ],
 				"file": [ "list", "read" ],
 				"uci": [ "get" ]
 			},
 			"file": {
 				"/usr/sbin/nlbw -c json -g mac -n": [ "exec" ],
+				"/usr/sbin/nft -j list counters table inet carbon_acct": [ "exec" ],
 				"/proc/stat": [ "read" ],
+				"/proc/meminfo": [ "read" ],
 				"/proc/net/arp": [ "read" ],
 				"/proc/[0-9]*/net/arp": [ "read" ],
 				"/proc/sys/net/netfilter/nf_conntrack_count": [ "read" ],

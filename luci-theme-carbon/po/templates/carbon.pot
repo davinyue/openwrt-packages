@@ -7,6 +7,16 @@ msgid "%d cores"
 msgstr ""
 
 #: htdocs/luci-static/carbon/carbon.js
+#: htdocs/luci-static/carbon/topology.js
+msgid "%d device"
+msgstr ""
+
+#: htdocs/luci-static/carbon/carbon.js
+#: htdocs/luci-static/carbon/topology.js
+msgid "%d devices"
+msgstr ""
+
+#: htdocs/luci-static/carbon/carbon.js
 msgid "%d min"
 msgstr ""
 
@@ -39,6 +49,23 @@ msgid "%s left"
 msgstr ""
 
 #: htdocs/luci-static/carbon/carbon.js
+#: htdocs/luci-static/carbon/topology.js
+msgid "+%d more"
+msgstr ""
+
+#: htdocs/luci-static/carbon/topology.js
+msgid "+%d ports"
+msgstr ""
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "1 / 5 / 15 min load: %s · %s · %s"
+msgstr ""
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "1 / 5 / 15 min load: %s · %s · %s (%d cores)"
+msgstr ""
+
+#: htdocs/luci-static/carbon/carbon.js
 msgid "1 min average"
 msgstr ""
 
@@ -56,6 +83,26 @@ msgstr ""
 
 #: htdocs/luci-static/resources/view/system/carbon-update.js
 msgid "About this setting"
+msgstr ""
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "Add live traffic"
+msgstr ""
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "Add page"
+msgstr ""
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "Add to Common"
+msgstr ""
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "Add to System"
+msgstr ""
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "Added"
 msgstr ""
 
 #: htdocs/luci-static/carbon/carbon.js
@@ -79,6 +126,7 @@ msgid "apk/opkg has no record of this Carbon install (for example, it was copied
 msgstr ""
 
 #: htdocs/luci-static/carbon/carbon.js
+#: htdocs/luci-static/resources/view/system/carbon-update.js
 msgid "Appearance"
 msgstr ""
 
@@ -87,7 +135,15 @@ msgid "Auto"
 msgstr ""
 
 #: htdocs/luci-static/carbon/carbon.js
+msgid "Back"
+msgstr ""
+
+#: htdocs/luci-static/carbon/carbon.js
 msgid "Backup & Upgrade"
+msgstr ""
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "Busy"
 msgstr ""
 
 #: htdocs/luci-static/carbon/carbon.js
@@ -98,6 +154,7 @@ msgstr ""
 msgid "Camera"
 msgstr ""
 
+#: htdocs/luci-static/carbon/carbon.js
 #: htdocs/luci-static/resources/view/system/carbon-update.js
 msgid "Cancel"
 msgstr ""
@@ -106,6 +163,10 @@ msgstr ""
 #: htdocs/luci-static/resources/view/system/carbon-update.js
 #: root/usr/share/luci/menu.d/luci-theme-carbon.json
 msgid "Carbon Theme Settings"
+msgstr ""
+
+#: htdocs/luci-static/carbon/topology.js
+msgid "CGNAT"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/system/carbon-update.js
@@ -120,8 +181,32 @@ msgstr ""
 msgid "Checking for updates…"
 msgstr ""
 
+#: htdocs/luci-static/resources/view/system/carbon-update.js
+msgid "Choose which pages appear in the Simple sidebar and arrange their order. Saved on this router across devices and firmware upgrades."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/system/carbon-update.js
+msgid "Choose which panels appear on Overview and arrange them in sections. Saved on this router across devices and firmware upgrades."
+msgstr ""
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "Clear"
+msgstr ""
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "Clear filter"
+msgstr ""
+
 #: htdocs/luci-static/carbon/carbon.js
 msgid "click to switch"
+msgstr ""
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "Close"
+msgstr ""
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "Collapse panel to preview"
 msgstr ""
 
 #: htdocs/luci-static/carbon/carbon.js
@@ -156,6 +241,14 @@ msgstr ""
 msgid "Connections"
 msgstr ""
 
+#: htdocs/luci-static/resources/view/system/carbon-update.js
+msgid "Content width"
+msgstr ""
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "Core monitoring"
+msgstr ""
+
 #: htdocs/luci-static/carbon/carbon.js
 msgid "CPU"
 msgstr ""
@@ -165,7 +258,53 @@ msgid "Current logo"
 msgstr ""
 
 #: htdocs/luci-static/carbon/carbon.js
+#: htdocs/luci-static/resources/view/system/carbon-update.js
+msgid "Customize"
+msgstr ""
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "Customize dashboard"
+msgstr ""
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "Customize menu"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/system/carbon-update.js
+msgid "Customize on Overview"
+msgstr ""
+
+#: htdocs/luci-static/carbon/carbon.js
+#: htdocs/luci-static/resources/view/system/carbon-update.js
+msgid "Customize simple menu"
+msgstr ""
+
+#: htdocs/luci-static/carbon/carbon.js
 msgid "Dark"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/system/carbon-update.js
+msgid "Dashboard layout"
+msgstr ""
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "Default"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/system/carbon-update.js
+msgid "Default dashboard layout restored."
+msgstr ""
+
+#: htdocs/luci-static/carbon/topology.js
+msgid "Default route"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/system/carbon-update.js
+msgid "Default simple menu restored."
+msgstr ""
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "Details"
 msgstr ""
 
 #: htdocs/luci-static/carbon/carbon.js
@@ -177,6 +316,7 @@ msgid "Device speeds use existing traffic statistics. Only traffic observed by t
 msgstr ""
 
 #: htdocs/luci-static/carbon/carbon.js
+#: htdocs/luci-static/carbon/topology.js
 msgid "DHCP client"
 msgstr ""
 
@@ -188,7 +328,12 @@ msgstr ""
 msgid "Discovered devices"
 msgstr ""
 
+#: htdocs/luci-static/carbon/topology.js
+msgid "Double NAT"
+msgstr ""
+
 #: htdocs/luci-static/carbon/carbon.js
+#: htdocs/luci-static/carbon/topology.js
 msgid "Download"
 msgstr ""
 
@@ -209,11 +354,27 @@ msgid "Enter an HTTPS mirror prefix such as https://mirror.example.com/ (letters
 msgstr ""
 
 #: htdocs/luci-static/carbon/carbon.js
+msgid "Expand"
+msgstr ""
+
+#: htdocs/luci-static/carbon/carbon.js
 msgid "Expand sidebar"
 msgstr ""
 
 #: htdocs/luci-static/carbon/carbon.js
+msgid "Failed to save layout."
+msgstr ""
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "Failed to save menu."
+msgstr ""
+
+#: htdocs/luci-static/carbon/carbon.js
 msgid "Free"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/system/carbon-update.js
+msgid "Full width"
 msgstr ""
 
 #: htdocs/luci-static/carbon/carbon.js
@@ -221,7 +382,12 @@ msgid "Game console"
 msgstr ""
 
 #: htdocs/luci-static/carbon/carbon.js
+#: htdocs/luci-static/carbon/topology.js
 msgid "Gateway"
+msgstr ""
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "GbE PHY"
 msgstr ""
 
 #: htdocs/luci-static/carbon/carbon.js
@@ -229,11 +395,32 @@ msgid "GitHub (opens in a new tab)"
 msgstr ""
 
 #: htdocs/luci-static/carbon/carbon.js
+#: htdocs/luci-static/carbon/topology.js
 msgid "Hidden network"
 msgstr ""
 
 #: htdocs/luci-static/carbon/carbon.js
 msgid "Hide detailed status"
+msgstr ""
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "High"
+msgstr ""
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "Home Wi-Fi"
+msgstr ""
+
+#: htdocs/luci-static/carbon/topology.js
+msgid "Idle"
+msgstr ""
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "In Common"
+msgstr ""
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "In System"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/system/carbon-update.js
@@ -264,8 +451,30 @@ msgstr ""
 msgid "Interfaces"
 msgstr ""
 
+#: htdocs/luci-static/carbon/topology.js
+msgid "Internet"
+msgstr ""
+
 #: htdocs/luci-static/carbon/carbon.js
 msgid "Internet & Network"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/system/carbon-update.js
+msgid "Invalid content width setting."
+msgstr ""
+
+#: htdocs/luci-static/carbon/carbon.js
+#: htdocs/luci-static/resources/view/system/carbon-update.js
+msgid "Invalid dashboard layout."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/system/carbon-update.js
+msgid "Invalid homepage setting."
+msgstr ""
+
+#: htdocs/luci-static/carbon/carbon.js
+#: htdocs/luci-static/resources/view/system/carbon-update.js
+msgid "Invalid simple menu configuration."
 msgstr ""
 
 #: htdocs/luci-static/resources/view/system/carbon-update.js
@@ -274,6 +483,14 @@ msgstr ""
 
 #: htdocs/luci-static/resources/view/system/carbon-update.js
 msgid "IPK updates are downloaded over HTTPS and checked against the release SHA-256 and file size."
+msgstr ""
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "Keep at least one menu item."
+msgstr ""
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "Keep at least one panel visible."
 msgstr ""
 
 #: htdocs/luci-static/carbon/carbon.js
@@ -325,6 +542,10 @@ msgid "Manage"
 msgstr ""
 
 #: htdocs/luci-static/carbon/carbon.js
+msgid "Maximum %d menu items."
+msgstr ""
+
+#: htdocs/luci-static/carbon/carbon.js
 msgid "May include offline devices."
 msgstr ""
 
@@ -336,8 +557,16 @@ msgstr ""
 msgid "Menu"
 msgstr ""
 
-#: htdocs/luci-static/resources/view/system/carbon-update.js
-msgid "Mirror prefix"
+#: htdocs/luci-static/carbon/carbon.js
+msgid "Move down"
+msgstr ""
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "Move up"
+msgstr ""
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "Multi-WAN"
 msgstr ""
 
 #: htdocs/luci-static/carbon/carbon.js
@@ -353,6 +582,19 @@ msgid "Network devices"
 msgstr ""
 
 #: htdocs/luci-static/carbon/carbon.js
+#: htdocs/luci-static/carbon/topology.js
+msgid "Network topology"
+msgstr ""
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "No configured pages are currently installed."
+msgstr ""
+
+#: htdocs/luci-static/carbon/topology.js
+msgid "No default route"
+msgstr ""
+
+#: htdocs/luci-static/carbon/carbon.js
 msgid "No devices yet"
 msgstr ""
 
@@ -361,7 +603,23 @@ msgid "No installation log yet."
 msgstr ""
 
 #: htdocs/luci-static/carbon/carbon.js
+msgid "No items in this group."
+msgstr ""
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "No matching devices"
+msgstr ""
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "No matching pages."
+msgstr ""
+
+#: htdocs/luci-static/carbon/carbon.js
 msgid "No wireless"
+msgstr ""
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "Normal"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/system/carbon-update.js
@@ -377,6 +635,10 @@ msgid "Not enough temporary storage or unable to create update files."
 msgstr ""
 
 #: htdocs/luci-static/carbon/carbon.js
+msgid "Not installed"
+msgstr ""
+
+#: htdocs/luci-static/carbon/carbon.js
 msgid "Now"
 msgstr ""
 
@@ -385,19 +647,31 @@ msgid "of %s max"
 msgstr ""
 
 #: htdocs/luci-static/carbon/carbon.js
+#: htdocs/luci-static/carbon/topology.js
 msgid "Off"
 msgstr ""
 
+#: htdocs/luci-static/resources/view/system/carbon-update.js
+msgid "Off keeps the firmware homepage. On opens the overview with Carbon. The logo always opens the Carbon overview."
+msgstr ""
+
 #: htdocs/luci-static/carbon/carbon.js
+#: htdocs/luci-static/carbon/topology.js
 msgid "Offline"
 msgstr ""
 
 #: htdocs/luci-static/carbon/carbon.js
+#: htdocs/luci-static/carbon/topology.js
 msgid "On"
 msgstr ""
 
 #: htdocs/luci-static/carbon/carbon.js
+#: htdocs/luci-static/carbon/topology.js
 msgid "Online"
+msgstr ""
+
+#: htdocs/luci-static/carbon/topology.js
+msgid "Open network"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/system/carbon-update.js
@@ -412,12 +686,9 @@ msgstr ""
 msgid "Password"
 msgstr ""
 
+#: htdocs/luci-static/carbon/carbon.js
 #: htdocs/luci-static/resources/view/system/carbon-update.js
 msgid "Permission denied. Log out and log in again once after updating Carbon, then retry."
-msgstr ""
-
-#: htdocs/luci-static/resources/view/system/carbon-update.js
-msgid "Personalise the logo and update the theme without changing your router configuration."
 msgstr ""
 
 #: htdocs/luci-static/carbon/carbon.js
@@ -425,7 +696,12 @@ msgid "Phone"
 msgstr ""
 
 #: htdocs/luci-static/carbon/carbon.js
+#: htdocs/luci-static/carbon/topology.js
 msgid "PPPoE"
+msgstr ""
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "Preset"
 msgstr ""
 
 #: htdocs/luci-static/carbon/carbon.js
@@ -469,15 +745,29 @@ msgid "Reload page"
 msgstr ""
 
 #: htdocs/luci-static/carbon/carbon.js
+msgid "Remove"
+msgstr ""
+
+#: htdocs/luci-static/carbon/carbon.js
 msgid "Resources"
 msgstr ""
 
+#: htdocs/luci-static/carbon/carbon.js
 #: htdocs/luci-static/resources/view/system/carbon-update.js
 msgid "Restore default"
 msgstr ""
 
+#: htdocs/luci-static/carbon/carbon.js
+msgid "Router overview"
+msgstr ""
+
+#: htdocs/luci-static/carbon/carbon.js
 #: htdocs/luci-static/resources/view/system/carbon-update.js
 msgid "Save"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/system/carbon-update.js
+msgid "Saved."
 msgstr ""
 
 #: htdocs/luci-static/resources/view/system/carbon-update.js
@@ -488,12 +778,21 @@ msgstr ""
 msgid "Saved. Downloads use GitHub directly."
 msgstr ""
 
+#: htdocs/luci-static/carbon/carbon.js
 #: htdocs/luci-static/resources/view/system/carbon-update.js
 msgid "Saving…"
 msgstr ""
 
 #: htdocs/luci-static/carbon/carbon.js
+msgid "Search pages or plugins…"
+msgstr ""
+
+#: htdocs/luci-static/carbon/carbon.js
 msgid "Show all %d devices"
+msgstr ""
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "Show all devices"
 msgstr ""
 
 #: htdocs/luci-static/carbon/carbon.js
@@ -510,6 +809,10 @@ msgstr ""
 
 #: htdocs/luci-static/carbon/carbon.js
 msgid "Simple"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/system/carbon-update.js
+msgid "Simple menu"
 msgstr ""
 
 #: htdocs/luci-static/carbon/carbon.js
@@ -532,12 +835,29 @@ msgstr ""
 msgid "Speaker"
 msgstr ""
 
+#: htdocs/luci-static/resources/view/system/carbon-update.js
+msgid "Standard"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/system/carbon-update.js
+msgid "Standard keeps a consistent maximum width across pages (1240–1720 px by screen size). Full width fills the available screen width. Saved on this router across devices and firmware upgrades."
+msgstr ""
+
 #: htdocs/luci-static/carbon/carbon.js
+msgid "Stat tiles"
+msgstr ""
+
+#: htdocs/luci-static/carbon/carbon.js
+#: htdocs/luci-static/carbon/topology.js
 msgid "Static address"
 msgstr ""
 
 #: htdocs/luci-static/carbon/carbon.js
 msgid "Storage"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/system/carbon-update.js
+msgid "Switch to Carbon theme to customize the simple menu."
 msgstr ""
 
 #: htdocs/luci-static/carbon/carbon.js
@@ -617,6 +937,7 @@ msgid "Unknown device"
 msgstr ""
 
 #: htdocs/luci-static/carbon/carbon.js
+#: htdocs/luci-static/carbon/topology.js
 msgid "Unmanaged"
 msgstr ""
 
@@ -641,6 +962,7 @@ msgid "Updates"
 msgstr ""
 
 #: htdocs/luci-static/carbon/carbon.js
+#: htdocs/luci-static/carbon/topology.js
 msgid "Upload"
 msgstr ""
 
@@ -648,8 +970,17 @@ msgstr ""
 msgid "Upload logo…"
 msgstr ""
 
+#: htdocs/luci-static/carbon/topology.js
+msgid "Upstream gateway"
+msgstr ""
+
 #: htdocs/luci-static/carbon/carbon.js
+#: htdocs/luci-static/carbon/topology.js
 msgid "Uptime"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/system/carbon-update.js
+msgid "Use Carbon as the homepage"
 msgstr ""
 
 #: htdocs/luci-static/carbon/carbon.js
@@ -657,7 +988,31 @@ msgid "Used"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/system/carbon-update.js
+msgid "Using a custom dashboard layout."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/system/carbon-update.js
+msgid "Using a custom simple menu."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/system/carbon-update.js
+msgid "Using the default dashboard layout."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/system/carbon-update.js
+msgid "Using the default simple menu."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/system/carbon-update.js
 msgid "Verifying update…"
+msgstr ""
+
+#: htdocs/luci-static/carbon/topology.js
+msgid "Via %s"
+msgstr ""
+
+#: htdocs/luci-static/carbon/topology.js
+msgid "View devices"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/system/carbon-update.js
@@ -678,6 +1033,10 @@ msgstr ""
 
 #: htdocs/luci-static/carbon/carbon.js
 msgid "Wi-Fi"
+msgstr ""
+
+#: htdocs/luci-static/carbon/topology.js
+msgid "Wired"
 msgstr ""
 
 #: htdocs/luci-static/carbon/carbon.js

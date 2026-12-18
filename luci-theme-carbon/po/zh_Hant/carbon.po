@@ -8,6 +8,16 @@ msgid "%d cores"
 msgstr "%d 核心"
 
 #: htdocs/luci-static/carbon/carbon.js
+#: htdocs/luci-static/carbon/topology.js
+msgid "%d device"
+msgstr "%d 台裝置"
+
+#: htdocs/luci-static/carbon/carbon.js
+#: htdocs/luci-static/carbon/topology.js
+msgid "%d devices"
+msgstr "%d 台裝置"
+
+#: htdocs/luci-static/carbon/carbon.js
 msgid "%d min"
 msgstr "%d 分鐘"
 
@@ -40,6 +50,23 @@ msgid "%s left"
 msgstr "剩餘 %s"
 
 #: htdocs/luci-static/carbon/carbon.js
+#: htdocs/luci-static/carbon/topology.js
+msgid "+%d more"
+msgstr "還有 %d 個"
+
+#: htdocs/luci-static/carbon/topology.js
+msgid "+%d ports"
+msgstr "+%d 個連接埠"
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "1 / 5 / 15 min load: %s · %s · %s"
+msgstr "1 / 5 / 15 分鐘平均負載：%s · %s · %s"
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "1 / 5 / 15 min load: %s · %s · %s (%d cores)"
+msgstr "1 / 5 / 15 分鐘平均負載：%s · %s · %s（%d 核心 CPU）"
+
+#: htdocs/luci-static/carbon/carbon.js
 msgid "1 min average"
 msgstr "1 分鐘平均"
 
@@ -58,6 +85,26 @@ msgstr "有新版本可用。"
 #: htdocs/luci-static/resources/view/system/carbon-update.js
 msgid "About this setting"
 msgstr "關於此設定"
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "Add live traffic"
+msgstr "新增即時流量"
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "Add page"
+msgstr "新增頁面"
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "Add to Common"
+msgstr "新增至「常用」"
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "Add to System"
+msgstr "新增至「系統」"
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "Added"
+msgstr "已新增"
 
 #: htdocs/luci-static/carbon/carbon.js
 msgid "All settings"
@@ -80,6 +127,7 @@ msgid "apk/opkg has no record of this Carbon install (for example, it was copied
 msgstr "apk/opkg 中沒有這次 Carbon 安裝的記錄（例如由舊版 carbon-install.sh 複製檔案安裝）。請重新執行一次最新的 carbon-install.sh，或安裝 APK/IPK 套件，以啟用線上升級。"
 
 #: htdocs/luci-static/carbon/carbon.js
+#: htdocs/luci-static/resources/view/system/carbon-update.js
 msgid "Appearance"
 msgstr "外觀"
 
@@ -88,8 +136,16 @@ msgid "Auto"
 msgstr "自動"
 
 #: htdocs/luci-static/carbon/carbon.js
+msgid "Back"
+msgstr "返回"
+
+#: htdocs/luci-static/carbon/carbon.js
 msgid "Backup & Upgrade"
 msgstr "備份與升級"
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "Busy"
+msgstr "繁忙"
 
 #: htdocs/luci-static/carbon/carbon.js
 msgid "Cache"
@@ -99,6 +155,7 @@ msgstr "快取"
 msgid "Camera"
 msgstr "攝影機"
 
+#: htdocs/luci-static/carbon/carbon.js
 #: htdocs/luci-static/resources/view/system/carbon-update.js
 msgid "Cancel"
 msgstr "取消"
@@ -108,6 +165,10 @@ msgstr "取消"
 #: root/usr/share/luci/menu.d/luci-theme-carbon.json
 msgid "Carbon Theme Settings"
 msgstr "Carbon 主題"
+
+#: htdocs/luci-static/carbon/topology.js
+msgid "CGNAT"
+msgstr "CGNAT"
 
 #: htdocs/luci-static/resources/view/system/carbon-update.js
 msgid "Check for updates"
@@ -121,9 +182,33 @@ msgstr "檢查 Carbon 最新穩定版。"
 msgid "Checking for updates…"
 msgstr "正在檢查更新…"
 
+#: htdocs/luci-static/resources/view/system/carbon-update.js
+msgid "Choose which pages appear in the Simple sidebar and arrange their order. Saved on this router across devices and firmware upgrades."
+msgstr "選擇簡易側欄顯示的頁面並調整順序。設定儲存在路由器上，跨裝置同步並在韌體升級後保留。"
+
+#: htdocs/luci-static/resources/view/system/carbon-update.js
+msgid "Choose which panels appear on Overview and arrange them in sections. Saved on this router across devices and firmware upgrades."
+msgstr "選擇概覽頁顯示的面板並調整各區塊順序。設定儲存在路由器上，跨裝置同步並在韌體升級後保留。"
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "Clear"
+msgstr "清除"
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "Clear filter"
+msgstr "清除篩選"
+
 #: htdocs/luci-static/carbon/carbon.js
 msgid "click to switch"
 msgstr "點選切換"
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "Close"
+msgstr "關閉"
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "Collapse panel to preview"
+msgstr "收合面板以預覽效果"
 
 #: htdocs/luci-static/carbon/carbon.js
 msgid "Collapse sidebar"
@@ -157,6 +242,14 @@ msgstr "連線暫時中斷，LuCI 恢復後將繼續顯示進度。%s"
 msgid "Connections"
 msgstr "作用中連線"
 
+#: htdocs/luci-static/resources/view/system/carbon-update.js
+msgid "Content width"
+msgstr "內容寬度"
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "Core monitoring"
+msgstr "核心監控"
+
 #: htdocs/luci-static/carbon/carbon.js
 msgid "CPU"
 msgstr "CPU"
@@ -166,8 +259,54 @@ msgid "Current logo"
 msgstr "目前的 Logo"
 
 #: htdocs/luci-static/carbon/carbon.js
+#: htdocs/luci-static/resources/view/system/carbon-update.js
+msgid "Customize"
+msgstr "自訂"
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "Customize dashboard"
+msgstr "自訂儀表板"
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "Customize menu"
+msgstr "自訂選單"
+
+#: htdocs/luci-static/resources/view/system/carbon-update.js
+msgid "Customize on Overview"
+msgstr "前往概覽自訂"
+
+#: htdocs/luci-static/carbon/carbon.js
+#: htdocs/luci-static/resources/view/system/carbon-update.js
+msgid "Customize simple menu"
+msgstr "自訂簡易選單"
+
+#: htdocs/luci-static/carbon/carbon.js
 msgid "Dark"
 msgstr "深色"
+
+#: htdocs/luci-static/resources/view/system/carbon-update.js
+msgid "Dashboard layout"
+msgstr "儀表板版面"
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "Default"
+msgstr "預設"
+
+#: htdocs/luci-static/resources/view/system/carbon-update.js
+msgid "Default dashboard layout restored."
+msgstr "已還原預設儀表板版面。"
+
+#: htdocs/luci-static/carbon/topology.js
+msgid "Default route"
+msgstr "預設路由"
+
+#: htdocs/luci-static/resources/view/system/carbon-update.js
+msgid "Default simple menu restored."
+msgstr "已還原預設簡易選單。"
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "Details"
+msgstr "詳細清單"
 
 #: htdocs/luci-static/carbon/carbon.js
 msgid "Device speeds"
@@ -178,6 +317,7 @@ msgid "Device speeds use existing traffic statistics. Only traffic observed by t
 msgstr "裝置網速讀取既有流量統計，僅包含本機觀測到的流量。"
 
 #: htdocs/luci-static/carbon/carbon.js
+#: htdocs/luci-static/carbon/topology.js
 msgid "DHCP client"
 msgstr "DHCP 用戶端"
 
@@ -189,7 +329,12 @@ msgstr "DHCP 租約"
 msgid "Discovered devices"
 msgstr "已發現裝置"
 
+#: htdocs/luci-static/carbon/topology.js
+msgid "Double NAT"
+msgstr "雙重 NAT"
+
 #: htdocs/luci-static/carbon/carbon.js
+#: htdocs/luci-static/carbon/topology.js
 msgid "Download"
 msgstr "下載"
 
@@ -210,32 +355,74 @@ msgid "Enter an HTTPS mirror prefix such as https://mirror.example.com/ (letters
 msgstr "請輸入 HTTPS 鏡像前綴，例如 https://mirror.example.com/（僅限字母、數字及 . _ ~ % + -）。"
 
 #: htdocs/luci-static/carbon/carbon.js
+msgid "Expand"
+msgstr "展開"
+
+#: htdocs/luci-static/carbon/carbon.js
 msgid "Expand sidebar"
 msgstr "展開側邊欄"
 
 #: htdocs/luci-static/carbon/carbon.js
+msgid "Failed to save layout."
+msgstr "儲存版面失敗。"
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "Failed to save menu."
+msgstr "儲存選單失敗。"
+
+#: htdocs/luci-static/carbon/carbon.js
 msgid "Free"
 msgstr "可用"
+
+#: htdocs/luci-static/resources/view/system/carbon-update.js
+msgid "Full width"
+msgstr "全寬"
 
 #: htdocs/luci-static/carbon/carbon.js
 msgid "Game console"
 msgstr "遊戲主機"
 
 #: htdocs/luci-static/carbon/carbon.js
+#: htdocs/luci-static/carbon/topology.js
 msgid "Gateway"
 msgstr "閘道"
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "GbE PHY"
+msgstr "GbE PHY"
 
 #: htdocs/luci-static/carbon/carbon.js
 msgid "GitHub (opens in a new tab)"
 msgstr "GitHub（在新分頁開啟）"
 
 #: htdocs/luci-static/carbon/carbon.js
+#: htdocs/luci-static/carbon/topology.js
 msgid "Hidden network"
 msgstr "隱藏網路"
 
 #: htdocs/luci-static/carbon/carbon.js
 msgid "Hide detailed status"
 msgstr "收合詳細狀態"
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "High"
+msgstr "高負載"
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "Home Wi-Fi"
+msgstr "家用無線"
+
+#: htdocs/luci-static/carbon/topology.js
+msgid "Idle"
+msgstr "閒置"
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "In Common"
+msgstr "已在「常用」中"
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "In System"
+msgstr "已在「系統」中"
 
 #: htdocs/luci-static/resources/view/system/carbon-update.js
 msgid "Install curl, ca-bundle and flock, and restore the Carbon public key if missing."
@@ -265,9 +452,31 @@ msgstr "正在安裝更新…"
 msgid "Interfaces"
 msgstr "網路介面"
 
+#: htdocs/luci-static/carbon/topology.js
+msgid "Internet"
+msgstr "網際網路"
+
 #: htdocs/luci-static/carbon/carbon.js
 msgid "Internet & Network"
 msgstr "上網與網路"
+
+#: htdocs/luci-static/resources/view/system/carbon-update.js
+msgid "Invalid content width setting."
+msgstr "內容寬度設定無效。"
+
+#: htdocs/luci-static/carbon/carbon.js
+#: htdocs/luci-static/resources/view/system/carbon-update.js
+msgid "Invalid dashboard layout."
+msgstr "儀表板版面設定無效。"
+
+#: htdocs/luci-static/resources/view/system/carbon-update.js
+msgid "Invalid homepage setting."
+msgstr "首頁設定無效。"
+
+#: htdocs/luci-static/carbon/carbon.js
+#: htdocs/luci-static/resources/view/system/carbon-update.js
+msgid "Invalid simple menu configuration."
+msgstr "簡易選單設定無效。"
 
 #: htdocs/luci-static/resources/view/system/carbon-update.js
 msgid "Invalid update request."
@@ -276,6 +485,14 @@ msgstr "更新要求無效。"
 #: htdocs/luci-static/resources/view/system/carbon-update.js
 msgid "IPK updates are downloaded over HTTPS and checked against the release SHA-256 and file size."
 msgstr "IPK 更新透過 HTTPS 下載，並核對發布檔案的 SHA-256 與大小。"
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "Keep at least one menu item."
+msgstr "至少保留一個選單項目。"
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "Keep at least one panel visible."
+msgstr "至少保留一個面板。"
 
 #: htdocs/luci-static/carbon/carbon.js
 msgid "Known to this router"
@@ -326,6 +543,10 @@ msgid "Manage"
 msgstr "管理"
 
 #: htdocs/luci-static/carbon/carbon.js
+msgid "Maximum %d menu items."
+msgstr "最多可新增 %d 個選單項目。"
+
+#: htdocs/luci-static/carbon/carbon.js
 msgid "May include offline devices."
 msgstr "可能包含離線裝置。"
 
@@ -337,9 +558,17 @@ msgstr "記憶體"
 msgid "Menu"
 msgstr "選單"
 
-#: htdocs/luci-static/resources/view/system/carbon-update.js
-msgid "Mirror prefix"
-msgstr "鏡像前綴"
+#: htdocs/luci-static/carbon/carbon.js
+msgid "Move down"
+msgstr "下移"
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "Move up"
+msgstr "上移"
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "Multi-WAN"
+msgstr "多埠監控"
 
 #: htdocs/luci-static/carbon/carbon.js
 msgid "Need more settings? Switch to"
@@ -354,6 +583,19 @@ msgid "Network devices"
 msgstr "網路裝置"
 
 #: htdocs/luci-static/carbon/carbon.js
+#: htdocs/luci-static/carbon/topology.js
+msgid "Network topology"
+msgstr "網路拓撲"
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "No configured pages are currently installed."
+msgstr "目前沒有已安裝的設定頁面。"
+
+#: htdocs/luci-static/carbon/topology.js
+msgid "No default route"
+msgstr "無預設路由"
+
+#: htdocs/luci-static/carbon/carbon.js
 msgid "No devices yet"
 msgstr "目前沒有裝置"
 
@@ -362,8 +604,24 @@ msgid "No installation log yet."
 msgstr "尚無安裝記錄。"
 
 #: htdocs/luci-static/carbon/carbon.js
+msgid "No items in this group."
+msgstr "此分組尚無選單項目。"
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "No matching devices"
+msgstr "沒有符合的裝置"
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "No matching pages."
+msgstr "沒有符合的頁面。"
+
+#: htdocs/luci-static/carbon/carbon.js
 msgid "No wireless"
 msgstr "未偵測到無線網卡"
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "Normal"
+msgstr "正常"
 
 #: htdocs/luci-static/resources/view/system/carbon-update.js
 msgid "Not checked"
@@ -378,6 +636,10 @@ msgid "Not enough temporary storage or unable to create update files."
 msgstr "暫存空間不足或無法建立更新檔案。"
 
 #: htdocs/luci-static/carbon/carbon.js
+msgid "Not installed"
+msgstr "未安裝"
+
+#: htdocs/luci-static/carbon/carbon.js
 msgid "Now"
 msgstr "現在"
 
@@ -386,20 +648,32 @@ msgid "of %s max"
 msgstr "上限 %s"
 
 #: htdocs/luci-static/carbon/carbon.js
+#: htdocs/luci-static/carbon/topology.js
 msgid "Off"
 msgstr "已關閉"
 
+#: htdocs/luci-static/resources/view/system/carbon-update.js
+msgid "Off keeps the firmware homepage. On opens the overview with Carbon. The logo always opens the Carbon overview."
+msgstr "關閉時保留韌體首頁，開啟後預設進入包含 Carbon 面板的概覽頁。點擊 Logo 始終進入 Carbon 概覽頁。"
+
 #: htdocs/luci-static/carbon/carbon.js
+#: htdocs/luci-static/carbon/topology.js
 msgid "Offline"
 msgstr "未連上網路"
 
 #: htdocs/luci-static/carbon/carbon.js
+#: htdocs/luci-static/carbon/topology.js
 msgid "On"
 msgstr "已開啟"
 
 #: htdocs/luci-static/carbon/carbon.js
+#: htdocs/luci-static/carbon/topology.js
 msgid "Online"
 msgstr "已連上網路"
+
+#: htdocs/luci-static/carbon/topology.js
+msgid "Open network"
+msgstr "開放網路"
 
 #: htdocs/luci-static/resources/view/system/carbon-update.js
 msgid "Optional. If GitHub downloads are slow or blocked, enter an HTTPS prefix that proxies GitHub links, for example https://mirror.example.com/ for https://mirror.example.com/https://github.com/…. Release information is still read from GitHub, and the downloaded file must match the size and SHA-256 published there; GitHub is tried if the mirror fails."
@@ -413,21 +687,23 @@ msgstr "概覽"
 msgid "Password"
 msgstr "管理密碼"
 
+#: htdocs/luci-static/carbon/carbon.js
 #: htdocs/luci-static/resources/view/system/carbon-update.js
 msgid "Permission denied. Log out and log in again once after updating Carbon, then retry."
 msgstr "權限不足。升級 Carbon 後請先登出並重新登入一次，再試一次。"
-
-#: htdocs/luci-static/resources/view/system/carbon-update.js
-msgid "Personalise the logo and update the theme without changing your router configuration."
-msgstr "自訂 Logo、線上更新主題，保留路由器設定。"
 
 #: htdocs/luci-static/carbon/carbon.js
 msgid "Phone"
 msgstr "手機"
 
 #: htdocs/luci-static/carbon/carbon.js
+#: htdocs/luci-static/carbon/topology.js
 msgid "PPPoE"
 msgstr "PPPoE 撥號"
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "Preset"
+msgstr "版面預設"
 
 #: htdocs/luci-static/carbon/carbon.js
 msgid "Printer"
@@ -470,16 +746,30 @@ msgid "Reload page"
 msgstr "重新整理頁面"
 
 #: htdocs/luci-static/carbon/carbon.js
+msgid "Remove"
+msgstr "移除"
+
+#: htdocs/luci-static/carbon/carbon.js
 msgid "Resources"
 msgstr "系統資源"
 
+#: htdocs/luci-static/carbon/carbon.js
 #: htdocs/luci-static/resources/view/system/carbon-update.js
 msgid "Restore default"
 msgstr "還原預設"
 
+#: htdocs/luci-static/carbon/carbon.js
+msgid "Router overview"
+msgstr "路由器概覽"
+
+#: htdocs/luci-static/carbon/carbon.js
 #: htdocs/luci-static/resources/view/system/carbon-update.js
 msgid "Save"
 msgstr "儲存"
+
+#: htdocs/luci-static/resources/view/system/carbon-update.js
+msgid "Saved."
+msgstr "已儲存。"
 
 #: htdocs/luci-static/resources/view/system/carbon-update.js
 msgid "Saved. Downloads try the mirror first, then GitHub."
@@ -489,13 +779,22 @@ msgstr "已儲存。下載時會先嘗試鏡像，再使用 GitHub。"
 msgid "Saved. Downloads use GitHub directly."
 msgstr "已儲存。下載將直接使用 GitHub。"
 
+#: htdocs/luci-static/carbon/carbon.js
 #: htdocs/luci-static/resources/view/system/carbon-update.js
 msgid "Saving…"
 msgstr "正在儲存…"
 
 #: htdocs/luci-static/carbon/carbon.js
+msgid "Search pages or plugins…"
+msgstr "搜尋頁面或外掛…"
+
+#: htdocs/luci-static/carbon/carbon.js
 msgid "Show all %d devices"
 msgstr "顯示全部 %d 台裝置"
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "Show all devices"
+msgstr "顯示全部裝置"
 
 #: htdocs/luci-static/carbon/carbon.js
 msgid "Show detailed status"
@@ -512,6 +811,10 @@ msgstr "顯示在側邊欄、登入頁、概覽頁與瀏覽器分頁上。支援
 #: htdocs/luci-static/carbon/carbon.js
 msgid "Simple"
 msgstr "簡易"
+
+#: htdocs/luci-static/resources/view/system/carbon-update.js
+msgid "Simple menu"
+msgstr "簡易選單"
 
 #: htdocs/luci-static/carbon/carbon.js
 msgid "Since %s"
@@ -533,13 +836,30 @@ msgstr "套件"
 msgid "Speaker"
 msgstr "喇叭"
 
+#: htdocs/luci-static/resources/view/system/carbon-update.js
+msgid "Standard"
+msgstr "標準"
+
+#: htdocs/luci-static/resources/view/system/carbon-update.js
+msgid "Standard keeps a consistent maximum width across pages (1240–1720 px by screen size). Full width fills the available screen width. Saved on this router across devices and firmware upgrades."
+msgstr "標準模式在各頁面維持一致的最大寬度（依螢幕尺寸為 1240–1720 px）；全寬模式會鋪滿可用螢幕寬度。設定儲存在路由器上，跨裝置同步並在韌體升級後保留。"
+
 #: htdocs/luci-static/carbon/carbon.js
+msgid "Stat tiles"
+msgstr "指標磁貼"
+
+#: htdocs/luci-static/carbon/carbon.js
+#: htdocs/luci-static/carbon/topology.js
 msgid "Static address"
 msgstr "靜態位址"
 
 #: htdocs/luci-static/carbon/carbon.js
 msgid "Storage"
 msgstr "儲存空間"
+
+#: htdocs/luci-static/resources/view/system/carbon-update.js
+msgid "Switch to Carbon theme to customize the simple menu."
+msgstr "請切換至 Carbon 主題以自訂簡易選單。"
 
 #: htdocs/luci-static/carbon/carbon.js
 msgid "System"
@@ -618,6 +938,7 @@ msgid "Unknown device"
 msgstr "未知裝置"
 
 #: htdocs/luci-static/carbon/carbon.js
+#: htdocs/luci-static/carbon/topology.js
 msgid "Unmanaged"
 msgstr "未管理"
 
@@ -642,6 +963,7 @@ msgid "Updates"
 msgstr "更新"
 
 #: htdocs/luci-static/carbon/carbon.js
+#: htdocs/luci-static/carbon/topology.js
 msgid "Upload"
 msgstr "上傳"
 
@@ -649,17 +971,50 @@ msgstr "上傳"
 msgid "Upload logo…"
 msgstr "上傳 Logo…"
 
+#: htdocs/luci-static/carbon/topology.js
+msgid "Upstream gateway"
+msgstr "上游閘道"
+
 #: htdocs/luci-static/carbon/carbon.js
+#: htdocs/luci-static/carbon/topology.js
 msgid "Uptime"
 msgstr "運行時間"
+
+#: htdocs/luci-static/resources/view/system/carbon-update.js
+msgid "Use Carbon as the homepage"
+msgstr "將 Carbon 設為首頁"
 
 #: htdocs/luci-static/carbon/carbon.js
 msgid "Used"
 msgstr "已用"
 
 #: htdocs/luci-static/resources/view/system/carbon-update.js
+msgid "Using a custom dashboard layout."
+msgstr "目前使用自訂儀表板版面。"
+
+#: htdocs/luci-static/resources/view/system/carbon-update.js
+msgid "Using a custom simple menu."
+msgstr "目前使用自訂簡易選單。"
+
+#: htdocs/luci-static/resources/view/system/carbon-update.js
+msgid "Using the default dashboard layout."
+msgstr "目前使用預設儀表板版面。"
+
+#: htdocs/luci-static/resources/view/system/carbon-update.js
+msgid "Using the default simple menu."
+msgstr "目前使用預設簡易選單。"
+
+#: htdocs/luci-static/resources/view/system/carbon-update.js
 msgid "Verifying update…"
 msgstr "正在驗證更新…"
+
+#: htdocs/luci-static/carbon/topology.js
+msgid "Via %s"
+msgstr "經由 %s"
+
+#: htdocs/luci-static/carbon/topology.js
+msgid "View devices"
+msgstr "查看裝置"
 
 #: htdocs/luci-static/resources/view/system/carbon-update.js
 msgid "View releases on GitHub"
@@ -679,7 +1034,11 @@ msgstr "外部 IPv6"
 
 #: htdocs/luci-static/carbon/carbon.js
 msgid "Wi-Fi"
-msgstr "無線 Wi‑Fi"
+msgstr "Wi-Fi"
+
+#: htdocs/luci-static/carbon/topology.js
+msgid "Wired"
+msgstr "有線"
 
 #: htdocs/luci-static/carbon/carbon.js
 msgid "Wireless"

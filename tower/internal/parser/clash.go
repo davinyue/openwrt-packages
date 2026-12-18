@@ -13,6 +13,7 @@ import (
 func parseClashYAML(text, sourceID string) ParsedContent {
 	var doc struct {
 		Proxies []map[string]any `yaml:"proxies"`
+		Hosts   any              `yaml:"hosts"`
 	}
 	if err := yaml.Unmarshal([]byte(text), &doc); err != nil {
 		return ParsedContent{RejectedLineCount: 1}
@@ -20,6 +21,7 @@ func parseClashYAML(text, sourceID string) ParsedContent {
 
 	var nodes []model.ProxyNode
 	rejected := 0
+	hosts := clashHosts(asMap(doc.Hosts))
 	for _, raw := range doc.Proxies {
 		d := flattenClashProxy(raw)
 		kind := clashKind(str(d["type"]))
@@ -33,12 +35,21 @@ func parseClashYAML(text, sourceID string) ParsedContent {
 			rejected++
 			continue
 		}
+		if normalizedTransport(str(d["network"])) == "xhttp" && !clashXHTTPOptionsAreExpressible(raw) {
+			rejected++
+			continue
+		}
+		if kind == model.KindSnell && !snellModeIsDefault(str(d["mode"])) {
+			rejected++
+			continue
+		}
 
 		obfsMode := str(d["obfs"])
 		obfsHost := firstNonEmpty(str(d["obfs-param"]), str(d["obfs-password"]), str(d["obfs_password"]))
-		sip003Plugin, pluginTransport, pluginPath := "", "", ""
+		sip003Plugin, pluginTransport, pluginPath, pluginHost := "", "", "", ""
 		var pluginTLS bool
 		var pluginMux *bool
+		var shadowTLS *model.ShadowTLSOptions
 
 		if kind == model.KindShadowsocks {
 			if hasKey(d, "udp") {
@@ -65,12 +76,27 @@ func parseClashYAML(text, sourceID string) ParsedContent {
 					sip003Plugin = "v2ray-plugin"
 					pluginTransport = "ws"
 					pluginPath = opts["path"]
+					pluginHost = opts["host"]
 					pluginTLS = boolString(opts["tls"])
 					if opts["mux"] != "" {
 						b := boolString(opts["mux"])
 						pluginMux = &b
 					}
 					obfsHost = opts["host"]
+				case plugin == "shadow-tls":
+					// Read plugin-opts directly: the backfilled opts map may
+					// carry a top-level "host" (ws/obfs host), which is not
+					// the ShadowTLS SNI.
+					fields := map[string]string{}
+					for k, v := range asMap(d["plugin-opts"]) {
+						fields[strings.ToLower(k)] = str(v)
+					}
+					shadowTLS = shadowTLSOptions(fields)
+					if shadowTLS == nil {
+						rejected++
+						continue
+					}
+					sip003Plugin = "shadow-tls"
 				default:
 					rejected++
 					continue
@@ -95,14 +121,15 @@ func parseClashYAML(text, sourceID string) ParsedContent {
 			TransportMode:                transportMode(map[string]string{"mode": str(d["mode"])}, network),
 			Plugin:                       sip003Plugin,
 			PluginMux:                    pluginMux,
+			ShadowTLS:                    shadowTLS,
 			TLS:                          kind == model.KindTrojan || pluginTLS || boolString(str(d["tls"])),
-			SNI:                          firstNonEmpty(str(d["servername"]), str(d["sni"])),
-			HostHeader:                   firstNonEmpty(str(d["authority"]), str(d["host"])),
+			SNI:                          normalizedSNI(firstNonEmpty(str(d["servername"]), str(d["sni"]))),
+			HostHeader:                   firstNonEmpty(str(d["authority"]), pluginHost, clashHostHeader(d["host"])),
 			Path:                         clashPath(d, network, pluginPath),
 			ALPN:                         normalizedALPN(csvValues(str(d["alpn"]))),
 			RealityPublicKey:             map[bool]string{true: firstNonEmpty(str(d["public-key"]), str(d["pbk"])), false: ""}[hasReality],
 			RealityShortID:               map[bool]string{true: clashYAMLScalar(firstNonEmpty(str(d["short-id"]), str(d["sid"]))), false: ""}[hasReality],
-			RealitySupportX25519MLKEM768: map[bool]*bool{true: boolPtr(str(d["support-x25519mlkem768"])), false: nil}[hasReality],
+			RealitySupportX25519MLKEM768: map[bool]*bool{true: trueOnlyBoolPtr(str(d["support-x25519mlkem768"])), false: nil}[hasReality],
 			CertificateFingerprint:       firstNonEmpty(str(d["tls-fingerprint"]), str(d["fingerprint"])),
 			Fingerprint:                  firstNonEmpty(str(d["client-fingerprint"]), str(d["fp"])),
 			Flow:                         str(d["flow"]),
@@ -138,6 +165,7 @@ func parseClashYAML(text, sourceID string) ParsedContent {
 			node.WireGuardPersistentKeepalive = numPtr(firstNonEmpty(str(d["persistent-keepalive"]), str(d["keepalive"])))
 			node.WireGuardDNS = strings.Join(csvValues(str(d["dns"])), ",")
 		}
+		applyClashHosts(node, hosts)
 		nodes = append(nodes, *node)
 	}
 
@@ -220,6 +248,13 @@ func clashPath(d map[string]any, network, pluginPath string) string {
 		return firstNonEmpty(str(d["grpc-service-name"]), str(d["service-name"]), str(d["path"]))
 	}
 	return str(d["path"])
+}
+
+func clashHostHeader(value any) string {
+	if values := list(value); len(values) > 0 {
+		return str(values[0])
+	}
+	return str(value)
 }
 
 // clashKind maps a Clash proxy type to ProxyKind.

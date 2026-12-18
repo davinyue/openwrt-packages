@@ -71,6 +71,7 @@ func parseShadowsocks(raw, sourceID string) *model.ProxyNode {
 	var pluginTLS bool
 	var pluginMux *bool
 	var udpRelayEnabled *bool
+	var shadowTLS *model.ShadowTLSOptions
 
 	if qi := strings.IndexByte(payload, '?'); qi >= 0 {
 		query := payload[qi+1:]
@@ -99,6 +100,9 @@ func parseShadowsocks(raw, sourceID string) *model.ProxyNode {
 				pluginPath = opts.path
 				pluginTLS = opts.tls
 				pluginMux = opts.mux
+			} else if opts := shadowTLSPluginOptions(plugin); opts != nil {
+				sip003Plugin = "shadow-tls"
+				shadowTLS = opts
 			} else {
 				return nil
 			}
@@ -151,6 +155,7 @@ func parseShadowsocks(raw, sourceID string) *model.ProxyNode {
 		Transport:       pluginTransport,
 		Plugin:          sip003Plugin,
 		PluginMux:       pluginMux,
+		ShadowTLS:       shadowTLS,
 		TLS:             pluginTLS,
 		HostHeader:      obfsHost,
 		Path:            pluginPath,
@@ -161,8 +166,36 @@ func parseShadowsocks(raw, sourceID string) *model.ProxyNode {
 	}
 }
 
+// sip003Fields splits a SIP003 plugin option string on unescaped `;`. A
+// backslash escapes the next character, so `path=/foo\;bar` is one field,
+// not two. It returns nil when the string ends on a dangling backslash.
+func sip003Fields(plugin string) []string {
+	var parts []string
+	var part strings.Builder
+	escaped := false
+	for _, r := range plugin {
+		switch {
+		case escaped:
+			part.WriteRune(r)
+			escaped = false
+		case r == '\\':
+			escaped = true
+		case r == ';':
+			parts = append(parts, part.String())
+			part.Reset()
+		default:
+			part.WriteRune(r)
+		}
+	}
+	if escaped {
+		return nil
+	}
+	parts = append(parts, part.String())
+	return parts
+}
+
 func simpleObfsOptions(plugin string) (mode, host string) {
-	parts := strings.Split(plugin, ";")
+	parts := sip003Fields(plugin)
 	if len(parts) == 0 {
 		return "", ""
 	}
@@ -195,7 +228,7 @@ type v2rayPluginOpts struct {
 }
 
 func v2rayPluginOptions(plugin string) *v2rayPluginOpts {
-	parts := strings.Split(plugin, ";")
+	parts := sip003Fields(plugin)
 	if len(parts) == 0 || strings.ToLower(strings.TrimSpace(parts[0])) != "v2ray-plugin" {
 		return nil
 	}
@@ -320,6 +353,15 @@ func parseVMess(raw, sourceID string) *model.ProxyNode {
 	if rawTransport == "" {
 		rawTransport = stringValue(j["type"])
 	}
+	transport := normalizedVMessTransport(rawTransport)
+	if transport == "xhttp" {
+		if extra, exists := j["extra"]; exists && !xhttpExtraValueIsEmpty(extra) {
+			return nil
+		}
+		if qi := strings.IndexByte(encoded, '?'); qi >= 0 && !xhttpExtraIsEmpty(percentDecode(queryDictionaryLower(encoded[qi+1:])["extra"])) {
+			return nil
+		}
+	}
 	return &model.ProxyNode{
 		SourceID:                    sourceID,
 		Kind:                        model.KindVMess,
@@ -328,9 +370,9 @@ func parseVMess(raw, sourceID string) *model.ProxyNode {
 		Port:                        port,
 		Cipher:                      firstNonEmpty(stringValue(j["scy"]), "auto"),
 		UUID:                        uuid,
-		Transport:                   firstNonEmpty(normalizedVMessTransport(rawTransport), "tcp"),
+		Transport:                   firstNonEmpty(transport, "tcp"),
 		TLS:                         tlsValue == "tls" || tlsValue == "true",
-		SNI:                         stringValue(j["sni"]),
+		SNI:                         normalizedSNI(stringValue(j["sni"])),
 		HostHeader:                  stringValue(j["host"]),
 		Path:                        stringValue(j["path"]),
 		ALPN:                        stringValue(j["alpn"]),
@@ -374,6 +416,9 @@ func parseLegacyVMess(raw, sourceID string) *model.ProxyNode {
 	}
 	obfs := percentDecode(query["obfs"])
 	transport := normalizedVMessTransport(obfs)
+	if transport == "xhttp" && !xhttpExtraIsEmpty(percentDecode(query["extra"])) {
+		return nil
+	}
 	name := percentDecode(query["remarks"])
 	if name == "" {
 		if fi := strings.IndexByte(raw, '#'); fi >= 0 {
@@ -402,7 +447,7 @@ func parseLegacyVMess(raw, sourceID string) *model.ProxyNode {
 		UUID:                        uuid,
 		Transport:                   transport,
 		TLS:                         isTrueish(query["tls"]),
-		SNI:                         sni,
+		SNI:                         normalizedSNI(sni),
 		HostHeader:                  hostHeader,
 		Path:                        percentDecode(query["path"]),
 		SkipCertificateVerification: isTrueish(insecure),
@@ -453,6 +498,9 @@ func parseLegacyVLESS(raw, sourceID string) *model.ProxyNode {
 	tlsValue := strings.ToLower(firstNonEmpty(query["security"], query["tls"]))
 	rawTransport := percentDecode(firstNonEmpty(query["type"], query["network"], query["obfs"]))
 	transport := normalizedTransport(strings.ToLower(rawTransport))
+	if transport == "xhttp" && !xhttpExtraIsEmpty(percentDecode(query["extra"])) {
+		return nil
+	}
 	flow := percentDecode(query["flow"])
 	if flow == "" && query["xtls"] == "2" {
 		flow = "xtls-rprx-vision"
@@ -463,7 +511,7 @@ func parseLegacyVLESS(raw, sourceID string) *model.ProxyNode {
 	}
 	var supportX25519MLKEM768 *bool
 	if realityPublicKey != "" {
-		supportX25519MLKEM768 = boolPtr(percentDecode(query["support-x25519mlkem768"]))
+		supportX25519MLKEM768 = trueOnlyBoolPtr(percentDecode(query["support-x25519mlkem768"]))
 	}
 	return &model.ProxyNode{
 		SourceID:                     sourceID,
@@ -475,7 +523,7 @@ func parseLegacyVLESS(raw, sourceID string) *model.ProxyNode {
 		Transport:                    transport,
 		TransportMode:                transportMode(query, transport),
 		TLS:                          realityPublicKey != "" || isTrueish(tlsValue) || tlsValue == "reality",
-		SNI:                          percentDecode(firstNonEmpty(query["peer"], query["sni"], query["servername"])),
+		SNI:                          normalizedSNI(percentDecode(firstNonEmpty(query["peer"], query["sni"], query["servername"]))),
 		HostHeader:                   percentDecode(firstNonEmpty(query["authority"], query["host"])),
 		Path:                         transportPath(query, transport),
 		ALPN:                         percentDecode(query["alpn"]),
@@ -556,6 +604,9 @@ func parseStandardURL(raw string, kind model.ProxyKind, sourceID string) *model.
 		query["type"], query["network"],
 		wsIfObfs(query["obfs"]),
 	))
+	if transport == "xhttp" && !xhttpExtraIsEmpty(query["extra"]) {
+		return nil
+	}
 
 	security := strings.ToLower(firstNonEmpty(query["security"], query["tls"]))
 	realityPublicKey := query["pbk"]
@@ -603,7 +654,7 @@ func parseStandardURL(raw string, kind model.ProxyKind, sourceID string) *model.
 		username = credential
 	}
 
-	sni := firstNonEmpty(query["sni"], query["servername"], query["peer"])
+	sni := normalizedSNI(percentDecode(firstNonEmpty(query["sni"], query["servername"], query["peer"])))
 	hostHeader := firstNonEmpty(trojanHost(trojanPlugin), query["authority"], query["host"])
 	if kind == model.KindVLESS && transport == "ws" && hostHeader == "" {
 		hostHeader = webSocketHost(percentDecode(query["obfsparam"]))
@@ -637,7 +688,7 @@ func parseStandardURL(raw string, kind model.ProxyKind, sourceID string) *model.
 		RealityPublicKey:             map[bool]string{true: realityPublicKey, false: ""}[carriesReality],
 		RealityShortID:               map[bool]string{true: query["sid"], false: ""}[carriesReality],
 		RealitySpiderX:               map[bool]string{true: query["spx"], false: ""}[carriesReality],
-		RealitySupportX25519MLKEM768: map[bool]*bool{true: boolPtr(query["support-x25519mlkem768"]), false: nil}[carriesReality],
+		RealitySupportX25519MLKEM768: map[bool]*bool{true: trueOnlyBoolPtr(query["support-x25519mlkem768"]), false: nil}[carriesReality],
 		VLESSEncryption:              map[bool]string{true: normalizeVLESSEncryption(query["encryption"]), false: ""}[kind == model.KindVLESS],
 		CertificateFingerprint:       firstNonEmpty(query["pinsha256"], query["pin-sha256"], query["tls-fingerprint"], query["pcs"]),
 		Fingerprint:                  firstNonEmpty(query["fp"], query["client_fingerprint"], query["client-fingerprint"], map[bool]string{true: query["fingerprint"], false: ""}[carriesReality]),
@@ -898,21 +949,42 @@ func parseSnellLine(raw, sourceID string) *model.ProxyNode {
 		options[key] = val
 	}
 	psk := options["psk"]
-	if psk == "" {
+	if psk == "" || !snellModeIsDefault(options["mode"]) {
 		return nil
 	}
+	// ShadowTLS rides on the same shadow-tls-* keys as the SS line. An
+	// unknown key or an invalid combination rejects the node instead of
+	// silently importing a plain Snell that can never connect.
+	shadowTLS, ok := surgeShadowTLSOptions(options, percentDecode)
+	if !ok {
+		return nil
+	}
+	// ShadowTLS only wraps TCP: keep udp-relay only when the source line
+	// says so explicitly, and only on a wrapped node.
+	var udpRelayEnabled *bool
+	plugin := ""
+	if shadowTLS != nil {
+		plugin = "shadow-tls"
+		if value, present := options["udp-relay"]; present {
+			b := boolString(value)
+			udpRelayEnabled = &b
+		}
+	}
 	return &model.ProxyNode{
-		SourceID:   sourceID,
-		Kind:       model.KindSnell,
-		Name:       name,
-		Server:     server,
-		Port:       port,
-		Password:   psk,
-		HostHeader: options["obfs-host"],
-		Obfs:       options["obfs"],
-		ObfsParam:  options["obfs-host"],
-		Version:    intPtr(options["version"]),
-		RawURI:     raw,
+		SourceID:        sourceID,
+		Kind:            model.KindSnell,
+		Name:            name,
+		Server:          server,
+		Port:            port,
+		Password:        psk,
+		HostHeader:      options["obfs-host"],
+		Obfs:            options["obfs"],
+		ObfsParam:       options["obfs-host"],
+		Version:         intPtr(options["version"]),
+		Plugin:          plugin,
+		ShadowTLS:       shadowTLS,
+		UDPRelayEnabled: udpRelayEnabled,
+		RawURI:          raw,
 	}
 }
 
@@ -921,7 +993,7 @@ func parseSnellLine(raw, sourceID string) *model.ProxyNode {
 type trojanWS struct{ transport, host, path string }
 
 func shadowrocketTrojanWebSocketOptions(plugin string) *trojanWS {
-	parts := strings.Split(plugin, ";")
+	parts := sip003Fields(plugin)
 	if len(parts) == 0 {
 		return nil
 	}
@@ -1059,7 +1131,7 @@ func kindTitle(kind model.ProxyKind) string {
 
 // parseEndpoint splits `host:port`, accepting bracketed IPv6.
 func parseEndpoint(value string) (host string, port int) {
-	v := strings.TrimSpace(value)
+	v := strings.TrimRight(strings.TrimSpace(value), "/")
 	if v == "" {
 		return "", 0
 	}

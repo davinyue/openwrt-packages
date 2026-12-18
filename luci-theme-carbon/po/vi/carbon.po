@@ -8,6 +8,16 @@ msgid "%d cores"
 msgstr "%d nhân"
 
 #: htdocs/luci-static/carbon/carbon.js
+#: htdocs/luci-static/carbon/topology.js
+msgid "%d device"
+msgstr "%d thiết bị"
+
+#: htdocs/luci-static/carbon/carbon.js
+#: htdocs/luci-static/carbon/topology.js
+msgid "%d devices"
+msgstr "%d thiết bị"
+
+#: htdocs/luci-static/carbon/carbon.js
 msgid "%d min"
 msgstr "%d phút"
 
@@ -40,6 +50,23 @@ msgid "%s left"
 msgstr "còn %s"
 
 #: htdocs/luci-static/carbon/carbon.js
+#: htdocs/luci-static/carbon/topology.js
+msgid "+%d more"
+msgstr "+%d khác"
+
+#: htdocs/luci-static/carbon/topology.js
+msgid "+%d ports"
+msgstr "+%d cổng"
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "1 / 5 / 15 min load: %s · %s · %s"
+msgstr "Tải 1 / 5 / 15 phút: %s · %s · %s"
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "1 / 5 / 15 min load: %s · %s · %s (%d cores)"
+msgstr "Tải 1 / 5 / 15 phút: %s · %s · %s (%d nhân)"
+
+#: htdocs/luci-static/carbon/carbon.js
 msgid "1 min average"
 msgstr "Trung bình 1 phút"
 
@@ -58,6 +85,26 @@ msgstr "Đã có phiên bản mới."
 #: htdocs/luci-static/resources/view/system/carbon-update.js
 msgid "About this setting"
 msgstr "Về cài đặt này"
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "Add live traffic"
+msgstr "Thêm lưu lượng trực tiếp"
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "Add page"
+msgstr "Thêm trang"
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "Add to Common"
+msgstr "Thêm vào Thường dùng"
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "Add to System"
+msgstr "Thêm vào Hệ thống"
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "Added"
+msgstr "Đã thêm"
 
 #: htdocs/luci-static/carbon/carbon.js
 msgid "All settings"
@@ -80,6 +127,7 @@ msgid "apk/opkg has no record of this Carbon install (for example, it was copied
 msgstr "apk/opkg không có bản ghi về lần cài Carbon này (ví dụ do carbon-install.sh cũ sao chép tệp). Hãy chạy carbon-install.sh mới nhất một lần, hoặc cài gói APK/IPK, để bật cập nhật trực tuyến."
 
 #: htdocs/luci-static/carbon/carbon.js
+#: htdocs/luci-static/resources/view/system/carbon-update.js
 msgid "Appearance"
 msgstr "Giao diện"
 
@@ -88,8 +136,16 @@ msgid "Auto"
 msgstr "Tự động"
 
 #: htdocs/luci-static/carbon/carbon.js
+msgid "Back"
+msgstr "Quay lại"
+
+#: htdocs/luci-static/carbon/carbon.js
 msgid "Backup & Upgrade"
 msgstr "Sao lưu và nâng cấp"
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "Busy"
+msgstr "Bận"
 
 #: htdocs/luci-static/carbon/carbon.js
 msgid "Cache"
@@ -99,6 +155,7 @@ msgstr "Bộ đệm"
 msgid "Camera"
 msgstr "Camera"
 
+#: htdocs/luci-static/carbon/carbon.js
 #: htdocs/luci-static/resources/view/system/carbon-update.js
 msgid "Cancel"
 msgstr "Hủy"
@@ -108,6 +165,10 @@ msgstr "Hủy"
 #: root/usr/share/luci/menu.d/luci-theme-carbon.json
 msgid "Carbon Theme Settings"
 msgstr "Cài đặt giao diện Carbon"
+
+#: htdocs/luci-static/carbon/topology.js
+msgid "CGNAT"
+msgstr "CGNAT"
 
 #: htdocs/luci-static/resources/view/system/carbon-update.js
 msgid "Check for updates"
@@ -121,9 +182,33 @@ msgstr "Kiểm tra bản Carbon ổn định mới nhất."
 msgid "Checking for updates…"
 msgstr "Đang kiểm tra cập nhật…"
 
+#: htdocs/luci-static/resources/view/system/carbon-update.js
+msgid "Choose which pages appear in the Simple sidebar and arrange their order. Saved on this router across devices and firmware upgrades."
+msgstr "Chọn các trang hiển thị ở thanh bên Đơn giản và sắp xếp thứ tự. Được lưu trên router, đồng bộ giữa các thiết bị và giữ nguyên khi nâng cấp firmware."
+
+#: htdocs/luci-static/resources/view/system/carbon-update.js
+msgid "Choose which panels appear on Overview and arrange them in sections. Saved on this router across devices and firmware upgrades."
+msgstr "Chọn các bảng hiển thị trên trang Tổng quan và sắp xếp theo nhóm. Được lưu trên router, đồng bộ giữa các thiết bị và giữ nguyên khi nâng cấp firmware."
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "Clear"
+msgstr "Xóa"
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "Clear filter"
+msgstr "Xóa bộ lọc"
+
 #: htdocs/luci-static/carbon/carbon.js
 msgid "click to switch"
 msgstr "nhấn để chuyển"
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "Close"
+msgstr "Đóng"
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "Collapse panel to preview"
+msgstr "Thu gọn bảng để xem trước"
 
 #: htdocs/luci-static/carbon/carbon.js
 msgid "Collapse sidebar"
@@ -157,6 +242,14 @@ msgstr "Mất kết nối. Tiến trình sẽ tiếp tục hiển thị khi LuCI
 msgid "Connections"
 msgstr "Kết nối"
 
+#: htdocs/luci-static/resources/view/system/carbon-update.js
+msgid "Content width"
+msgstr "Độ rộng nội dung"
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "Core monitoring"
+msgstr "Giám sát chính"
+
 #: htdocs/luci-static/carbon/carbon.js
 msgid "CPU"
 msgstr "CPU"
@@ -166,8 +259,54 @@ msgid "Current logo"
 msgstr "Logo hiện tại"
 
 #: htdocs/luci-static/carbon/carbon.js
+#: htdocs/luci-static/resources/view/system/carbon-update.js
+msgid "Customize"
+msgstr "Tùy chỉnh"
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "Customize dashboard"
+msgstr "Tùy chỉnh bảng điều khiển"
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "Customize menu"
+msgstr "Tùy chỉnh menu"
+
+#: htdocs/luci-static/resources/view/system/carbon-update.js
+msgid "Customize on Overview"
+msgstr "Tùy chỉnh tại Tổng quan"
+
+#: htdocs/luci-static/carbon/carbon.js
+#: htdocs/luci-static/resources/view/system/carbon-update.js
+msgid "Customize simple menu"
+msgstr "Tùy chỉnh menu đơn giản"
+
+#: htdocs/luci-static/carbon/carbon.js
 msgid "Dark"
 msgstr "Tối"
+
+#: htdocs/luci-static/resources/view/system/carbon-update.js
+msgid "Dashboard layout"
+msgstr "Bố cục bảng điều khiển"
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "Default"
+msgstr "Mặc định"
+
+#: htdocs/luci-static/resources/view/system/carbon-update.js
+msgid "Default dashboard layout restored."
+msgstr "Đã khôi phục bố cục bảng điều khiển mặc định."
+
+#: htdocs/luci-static/carbon/topology.js
+msgid "Default route"
+msgstr "Tuyến mặc định"
+
+#: htdocs/luci-static/resources/view/system/carbon-update.js
+msgid "Default simple menu restored."
+msgstr "Đã khôi phục menu đơn giản mặc định."
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "Details"
+msgstr "Chi tiết"
 
 #: htdocs/luci-static/carbon/carbon.js
 msgid "Device speeds"
@@ -178,6 +317,7 @@ msgid "Device speeds use existing traffic statistics. Only traffic observed by t
 msgstr "Tốc độ thiết bị sử dụng thống kê lưu lượng hiện có. Chỉ bao gồm lưu lượng được bộ định tuyến này quan sát."
 
 #: htdocs/luci-static/carbon/carbon.js
+#: htdocs/luci-static/carbon/topology.js
 msgid "DHCP client"
 msgstr "Máy khách DHCP"
 
@@ -189,7 +329,12 @@ msgstr "Bản thuê DHCP"
 msgid "Discovered devices"
 msgstr "Thiết bị đã phát hiện"
 
+#: htdocs/luci-static/carbon/topology.js
+msgid "Double NAT"
+msgstr "NAT kép"
+
 #: htdocs/luci-static/carbon/carbon.js
+#: htdocs/luci-static/carbon/topology.js
 msgid "Download"
 msgstr "Tải xuống"
 
@@ -210,32 +355,74 @@ msgid "Enter an HTTPS mirror prefix such as https://mirror.example.com/ (letters
 msgstr "Nhập tiền tố máy chủ gương HTTPS như https://mirror.example.com/ (chỉ chữ cái, chữ số và . _ ~ % + -)."
 
 #: htdocs/luci-static/carbon/carbon.js
+msgid "Expand"
+msgstr "Mở rộng"
+
+#: htdocs/luci-static/carbon/carbon.js
 msgid "Expand sidebar"
 msgstr "Mở rộng thanh bên"
 
 #: htdocs/luci-static/carbon/carbon.js
+msgid "Failed to save layout."
+msgstr "Không thể lưu bố cục."
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "Failed to save menu."
+msgstr "Không thể lưu menu."
+
+#: htdocs/luci-static/carbon/carbon.js
 msgid "Free"
 msgstr "Trống"
+
+#: htdocs/luci-static/resources/view/system/carbon-update.js
+msgid "Full width"
+msgstr "Toàn chiều rộng"
 
 #: htdocs/luci-static/carbon/carbon.js
 msgid "Game console"
 msgstr "Máy chơi game"
 
 #: htdocs/luci-static/carbon/carbon.js
+#: htdocs/luci-static/carbon/topology.js
 msgid "Gateway"
 msgstr "Cổng mặc định"
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "GbE PHY"
+msgstr "GbE PHY"
 
 #: htdocs/luci-static/carbon/carbon.js
 msgid "GitHub (opens in a new tab)"
 msgstr "GitHub (mở trong thẻ mới)"
 
 #: htdocs/luci-static/carbon/carbon.js
+#: htdocs/luci-static/carbon/topology.js
 msgid "Hidden network"
 msgstr "Mạng ẩn"
 
 #: htdocs/luci-static/carbon/carbon.js
 msgid "Hide detailed status"
 msgstr "Ẩn trạng thái chi tiết"
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "High"
+msgstr "Cao"
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "Home Wi-Fi"
+msgstr "Wi-Fi gia đình"
+
+#: htdocs/luci-static/carbon/topology.js
+msgid "Idle"
+msgstr "Nhàn rỗi"
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "In Common"
+msgstr "Trong Thường dùng"
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "In System"
+msgstr "Trong Hệ thống"
 
 #: htdocs/luci-static/resources/view/system/carbon-update.js
 msgid "Install curl, ca-bundle and flock, and restore the Carbon public key if missing."
@@ -265,9 +452,31 @@ msgstr "Đang cài bản cập nhật…"
 msgid "Interfaces"
 msgstr "Giao tiếp mạng"
 
+#: htdocs/luci-static/carbon/topology.js
+msgid "Internet"
+msgstr "Internet"
+
 #: htdocs/luci-static/carbon/carbon.js
 msgid "Internet & Network"
 msgstr "Internet và mạng"
+
+#: htdocs/luci-static/resources/view/system/carbon-update.js
+msgid "Invalid content width setting."
+msgstr "Cài đặt độ rộng nội dung không hợp lệ."
+
+#: htdocs/luci-static/carbon/carbon.js
+#: htdocs/luci-static/resources/view/system/carbon-update.js
+msgid "Invalid dashboard layout."
+msgstr "Bố cục bảng điều khiển không hợp lệ."
+
+#: htdocs/luci-static/resources/view/system/carbon-update.js
+msgid "Invalid homepage setting."
+msgstr "Cài đặt trang chủ không hợp lệ."
+
+#: htdocs/luci-static/carbon/carbon.js
+#: htdocs/luci-static/resources/view/system/carbon-update.js
+msgid "Invalid simple menu configuration."
+msgstr "Cấu hình menu đơn giản không hợp lệ."
 
 #: htdocs/luci-static/resources/view/system/carbon-update.js
 msgid "Invalid update request."
@@ -276,6 +485,14 @@ msgstr "Yêu cầu cập nhật không hợp lệ."
 #: htdocs/luci-static/resources/view/system/carbon-update.js
 msgid "IPK updates are downloaded over HTTPS and checked against the release SHA-256 and file size."
 msgstr "Bản cập nhật IPK được tải qua HTTPS và đối chiếu với SHA-256 và kích thước tệp đã công bố."
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "Keep at least one menu item."
+msgstr "Giữ ít nhất một mục menu."
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "Keep at least one panel visible."
+msgstr "Giữ ít nhất một bảng hiển thị."
 
 #: htdocs/luci-static/carbon/carbon.js
 msgid "Known to this router"
@@ -326,6 +543,10 @@ msgid "Manage"
 msgstr "Quản lý"
 
 #: htdocs/luci-static/carbon/carbon.js
+msgid "Maximum %d menu items."
+msgstr "Tối đa %d mục menu."
+
+#: htdocs/luci-static/carbon/carbon.js
 msgid "May include offline devices."
 msgstr "Có thể bao gồm thiết bị ngoại tuyến."
 
@@ -337,9 +558,17 @@ msgstr "Bộ nhớ"
 msgid "Menu"
 msgstr "Menu"
 
-#: htdocs/luci-static/resources/view/system/carbon-update.js
-msgid "Mirror prefix"
-msgstr "Tiền tố máy chủ gương"
+#: htdocs/luci-static/carbon/carbon.js
+msgid "Move down"
+msgstr "Chuyển xuống"
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "Move up"
+msgstr "Chuyển lên"
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "Multi-WAN"
+msgstr "Đa WAN"
 
 #: htdocs/luci-static/carbon/carbon.js
 msgid "Need more settings? Switch to"
@@ -354,6 +583,19 @@ msgid "Network devices"
 msgstr "Thiết bị mạng"
 
 #: htdocs/luci-static/carbon/carbon.js
+#: htdocs/luci-static/carbon/topology.js
+msgid "Network topology"
+msgstr "Sơ đồ mạng"
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "No configured pages are currently installed."
+msgstr "Hiện không có trang nào đã cấu hình được cài đặt."
+
+#: htdocs/luci-static/carbon/topology.js
+msgid "No default route"
+msgstr "Không có tuyến mặc định"
+
+#: htdocs/luci-static/carbon/carbon.js
 msgid "No devices yet"
 msgstr "Chưa có thiết bị"
 
@@ -362,8 +604,24 @@ msgid "No installation log yet."
 msgstr "Chưa có nhật ký cài đặt."
 
 #: htdocs/luci-static/carbon/carbon.js
+msgid "No items in this group."
+msgstr "Chưa có mục nào trong nhóm này."
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "No matching devices"
+msgstr "Không có thiết bị phù hợp"
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "No matching pages."
+msgstr "Không tìm thấy trang phù hợp."
+
+#: htdocs/luci-static/carbon/carbon.js
 msgid "No wireless"
 msgstr "Không có Wi-Fi"
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "Normal"
+msgstr "Bình thường"
 
 #: htdocs/luci-static/resources/view/system/carbon-update.js
 msgid "Not checked"
@@ -378,6 +636,10 @@ msgid "Not enough temporary storage or unable to create update files."
 msgstr "Không đủ bộ nhớ tạm hoặc không thể tạo tệp cập nhật."
 
 #: htdocs/luci-static/carbon/carbon.js
+msgid "Not installed"
+msgstr "Chưa cài đặt"
+
+#: htdocs/luci-static/carbon/carbon.js
 msgid "Now"
 msgstr "Bây giờ"
 
@@ -386,20 +648,32 @@ msgid "of %s max"
 msgstr "trên tối đa %s"
 
 #: htdocs/luci-static/carbon/carbon.js
+#: htdocs/luci-static/carbon/topology.js
 msgid "Off"
 msgstr "Tắt"
 
+#: htdocs/luci-static/resources/view/system/carbon-update.js
+msgid "Off keeps the firmware homepage. On opens the overview with Carbon. The logo always opens the Carbon overview."
+msgstr "Tắt để giữ trang chủ của firmware. Bật để mở trang tổng quan có Carbon. Logo luôn mở trang tổng quan Carbon."
+
 #: htdocs/luci-static/carbon/carbon.js
+#: htdocs/luci-static/carbon/topology.js
 msgid "Offline"
 msgstr "Ngoại tuyến"
 
 #: htdocs/luci-static/carbon/carbon.js
+#: htdocs/luci-static/carbon/topology.js
 msgid "On"
 msgstr "Bật"
 
 #: htdocs/luci-static/carbon/carbon.js
+#: htdocs/luci-static/carbon/topology.js
 msgid "Online"
 msgstr "Trực tuyến"
+
+#: htdocs/luci-static/carbon/topology.js
+msgid "Open network"
+msgstr "Mạng mở"
 
 #: htdocs/luci-static/resources/view/system/carbon-update.js
 msgid "Optional. If GitHub downloads are slow or blocked, enter an HTTPS prefix that proxies GitHub links, for example https://mirror.example.com/ for https://mirror.example.com/https://github.com/…. Release information is still read from GitHub, and the downloaded file must match the size and SHA-256 published there; GitHub is tried if the mirror fails."
@@ -413,21 +687,23 @@ msgstr "Tổng quan"
 msgid "Password"
 msgstr "Mật khẩu"
 
+#: htdocs/luci-static/carbon/carbon.js
 #: htdocs/luci-static/resources/view/system/carbon-update.js
 msgid "Permission denied. Log out and log in again once after updating Carbon, then retry."
 msgstr "Không có quyền. Sau khi cập nhật Carbon, hãy đăng xuất và đăng nhập lại một lần rồi thử lại."
-
-#: htdocs/luci-static/resources/view/system/carbon-update.js
-msgid "Personalise the logo and update the theme without changing your router configuration."
-msgstr "Tùy chỉnh logo và cập nhật giao diện mà không thay đổi cấu hình router."
 
 #: htdocs/luci-static/carbon/carbon.js
 msgid "Phone"
 msgstr "Điện thoại"
 
 #: htdocs/luci-static/carbon/carbon.js
+#: htdocs/luci-static/carbon/topology.js
 msgid "PPPoE"
 msgstr "PPPoE"
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "Preset"
+msgstr "Mẫu sẵn"
 
 #: htdocs/luci-static/carbon/carbon.js
 msgid "Printer"
@@ -470,16 +746,30 @@ msgid "Reload page"
 msgstr "Tải lại trang"
 
 #: htdocs/luci-static/carbon/carbon.js
+msgid "Remove"
+msgstr "Xóa"
+
+#: htdocs/luci-static/carbon/carbon.js
 msgid "Resources"
 msgstr "Tài nguyên"
 
+#: htdocs/luci-static/carbon/carbon.js
 #: htdocs/luci-static/resources/view/system/carbon-update.js
 msgid "Restore default"
 msgstr "Khôi phục mặc định"
 
+#: htdocs/luci-static/carbon/carbon.js
+msgid "Router overview"
+msgstr "Tổng quan router"
+
+#: htdocs/luci-static/carbon/carbon.js
 #: htdocs/luci-static/resources/view/system/carbon-update.js
 msgid "Save"
 msgstr "Lưu"
+
+#: htdocs/luci-static/resources/view/system/carbon-update.js
+msgid "Saved."
+msgstr "Đã lưu."
 
 #: htdocs/luci-static/resources/view/system/carbon-update.js
 msgid "Saved. Downloads try the mirror first, then GitHub."
@@ -489,13 +779,22 @@ msgstr "Đã lưu. Tải xuống sẽ thử máy chủ gương trước, sau đ�
 msgid "Saved. Downloads use GitHub directly."
 msgstr "Đã lưu. Tải xuống dùng trực tiếp GitHub."
 
+#: htdocs/luci-static/carbon/carbon.js
 #: htdocs/luci-static/resources/view/system/carbon-update.js
 msgid "Saving…"
 msgstr "Đang lưu…"
 
 #: htdocs/luci-static/carbon/carbon.js
+msgid "Search pages or plugins…"
+msgstr "Tìm trang hoặc plugin…"
+
+#: htdocs/luci-static/carbon/carbon.js
 msgid "Show all %d devices"
 msgstr "Hiện tất cả %d thiết bị"
+
+#: htdocs/luci-static/carbon/carbon.js
+msgid "Show all devices"
+msgstr "Hiện tất cả thiết bị"
 
 #: htdocs/luci-static/carbon/carbon.js
 msgid "Show detailed status"
@@ -512,6 +811,10 @@ msgstr "Hiển thị ở thanh bên, trang đăng nhập, trang tổng quan và 
 #: htdocs/luci-static/carbon/carbon.js
 msgid "Simple"
 msgstr "Đơn giản"
+
+#: htdocs/luci-static/resources/view/system/carbon-update.js
+msgid "Simple menu"
+msgstr "Menu đơn giản"
 
 #: htdocs/luci-static/carbon/carbon.js
 msgid "Since %s"
@@ -533,13 +836,30 @@ msgstr "Phần mềm"
 msgid "Speaker"
 msgstr "Loa"
 
+#: htdocs/luci-static/resources/view/system/carbon-update.js
+msgid "Standard"
+msgstr "Tiêu chuẩn"
+
+#: htdocs/luci-static/resources/view/system/carbon-update.js
+msgid "Standard keeps a consistent maximum width across pages (1240–1720 px by screen size). Full width fills the available screen width. Saved on this router across devices and firmware upgrades."
+msgstr "Tiêu chuẩn giữ độ rộng tối đa đồng nhất trên mọi trang (1240–1720 px theo kích thước màn hình). Toàn chiều rộng lấp đầy toàn bộ chiều rộng màn hình khả dụng. Được lưu trên router, đồng bộ giữa các thiết bị và giữ nguyên khi nâng cấp firmware."
+
 #: htdocs/luci-static/carbon/carbon.js
+msgid "Stat tiles"
+msgstr "Thẻ chỉ số"
+
+#: htdocs/luci-static/carbon/carbon.js
+#: htdocs/luci-static/carbon/topology.js
 msgid "Static address"
 msgstr "Địa chỉ tĩnh"
 
 #: htdocs/luci-static/carbon/carbon.js
 msgid "Storage"
 msgstr "Lưu trữ"
+
+#: htdocs/luci-static/resources/view/system/carbon-update.js
+msgid "Switch to Carbon theme to customize the simple menu."
+msgstr "Chuyển sang giao diện Carbon để tùy chỉnh menu đơn giản."
 
 #: htdocs/luci-static/carbon/carbon.js
 msgid "System"
@@ -618,6 +938,7 @@ msgid "Unknown device"
 msgstr "Thiết bị không rõ"
 
 #: htdocs/luci-static/carbon/carbon.js
+#: htdocs/luci-static/carbon/topology.js
 msgid "Unmanaged"
 msgstr "Không quản lý"
 
@@ -642,6 +963,7 @@ msgid "Updates"
 msgstr "Cập nhật"
 
 #: htdocs/luci-static/carbon/carbon.js
+#: htdocs/luci-static/carbon/topology.js
 msgid "Upload"
 msgstr "Tải lên"
 
@@ -649,17 +971,50 @@ msgstr "Tải lên"
 msgid "Upload logo…"
 msgstr "Tải logo lên…"
 
+#: htdocs/luci-static/carbon/topology.js
+msgid "Upstream gateway"
+msgstr "Gateway cấp trên"
+
 #: htdocs/luci-static/carbon/carbon.js
+#: htdocs/luci-static/carbon/topology.js
 msgid "Uptime"
 msgstr "Thời gian hoạt động"
+
+#: htdocs/luci-static/resources/view/system/carbon-update.js
+msgid "Use Carbon as the homepage"
+msgstr "Dùng Carbon làm trang chủ"
 
 #: htdocs/luci-static/carbon/carbon.js
 msgid "Used"
 msgstr "Đã dùng"
 
 #: htdocs/luci-static/resources/view/system/carbon-update.js
+msgid "Using a custom dashboard layout."
+msgstr "Đang dùng bố cục bảng điều khiển tùy chỉnh."
+
+#: htdocs/luci-static/resources/view/system/carbon-update.js
+msgid "Using a custom simple menu."
+msgstr "Đang dùng menu đơn giản tùy chỉnh."
+
+#: htdocs/luci-static/resources/view/system/carbon-update.js
+msgid "Using the default dashboard layout."
+msgstr "Đang dùng bố cục bảng điều khiển mặc định."
+
+#: htdocs/luci-static/resources/view/system/carbon-update.js
+msgid "Using the default simple menu."
+msgstr "Đang dùng menu đơn giản mặc định."
+
+#: htdocs/luci-static/resources/view/system/carbon-update.js
 msgid "Verifying update…"
 msgstr "Đang xác minh bản cập nhật…"
+
+#: htdocs/luci-static/carbon/topology.js
+msgid "Via %s"
+msgstr "Qua %s"
+
+#: htdocs/luci-static/carbon/topology.js
+msgid "View devices"
+msgstr "Xem thiết bị"
 
 #: htdocs/luci-static/resources/view/system/carbon-update.js
 msgid "View releases on GitHub"
@@ -680,6 +1035,10 @@ msgstr "IPv6 WAN"
 #: htdocs/luci-static/carbon/carbon.js
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
+
+#: htdocs/luci-static/carbon/topology.js
+msgid "Wired"
+msgstr "Có dây"
 
 #: htdocs/luci-static/carbon/carbon.js
 msgid "Wireless"
